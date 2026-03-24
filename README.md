@@ -1,4 +1,4 @@
-# 自來水公司專業報告製作智能團隊
+# 專業報告製作智能團隊
 
 Water Company Professional Report Generation AI Team
 
