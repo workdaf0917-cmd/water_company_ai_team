@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# 自來水公司專業報告製作智能團隊 - Agent 模型配置
+# Water Company AI Team - Agent Model Configuration
+#
+# 每個 Agent 可獨立配置使用的 LLM 模型。
+# 將 model 欄位改為對應的模型名稱即可切換。
+#
+# 可用模型列表（2026-03 最新）：
+#   OpenAI:    gpt-5.4, gpt-5.4-mini, gpt-5.4-nano, o3, o4-mini
+#   Anthropic: claude-opus-4-6, claude-sonnet-4-6, claude-haiku-4-5
+#   Gemini:    gemini-3-flash, gemini-2.5-flash, gemini-2.5-pro
+#   Kimi:      kimi-k2.5, moonshot-v1-128k, moonshot-v1-32k
+#   MiniMax:   MiniMax-M2.7, abab6.5s-chat
+#   離線模式:   local（不呼叫外部 API，使用內建邏輯）
+#
+# API Key 設定：
+#   請在系統環境變數或 .env 檔案中設定以下 Key：
+#   - OPENAI_API_KEY      → OpenAI 模型
+#   - ANTHROPIC_API_KEY   → Anthropic Claude 模型
+#   - GEMINI_API_KEY      → Google Gemini 模型
+#   - MOONSHOT_API_KEY    → Kimi / Moonshot 模型
+#   - MINIMAX_API_KEY     → MiniMax 模型
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# 全域預設模型（當 Agent 未指定時使用）
+default_model: "MiniMax-M2.7"
+
+# 各 Agent 獨立配置
+agents:
+  agent_001:  # 水源開發專家
+    model: "MiniMax-M2.7"
+    temperature: 0.7
+    max_tokens: 4096
+
+  agent_002:  # 導送水管工程師
+    model: "MiniMax-M2.7"
+    temperature: 0.7
+    max_tokens: 4096
+
+  agent_003:  # 水質分析師
+    model: "MiniMax-M2.7"
+    temperature: 0.7
+    max_tokens: 4096
+
+  agent_004:  # 淨水場規劃師
+    model: "MiniMax-M2.7"
+    temperature: 0.7
+    max_tokens: 4096
+
+  agent_005:  # 方案總工程師
+    model: "MiniMax-M2.7"
+    temperature: 0.7
+    max_tokens: 4096
+
+  agent_006:  # 財務分析師
+    model: "MiniMax-M2.7"
+    temperature: 0.6
+    max_tokens: 4096
+
+  agent_007:  # 評估報告撰寫員
+    model: "MiniMax-M2.7"
+    temperature: 0.8
+    max_tokens: 8192
+
+# 知識庫設定
+knowledge_base:
+  enabled: true
+  custom_kb_dir: "knowledge"  # 自訂知識庫目錄（相對於專案根目錄）
+
+# .env 檔案路徑（可選）
+env_file: ".env"
